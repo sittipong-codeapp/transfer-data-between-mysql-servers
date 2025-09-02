@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  mysql-source:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sourcedb
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init-source.sql:/docker-entrypoint-initdb.d/init.sql
+
+  mysql-target:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: targetdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./init-target.sql:/docker-entrypoint-initdb.d/init.sql
